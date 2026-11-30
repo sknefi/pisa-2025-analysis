@@ -254,6 +254,18 @@ problémov; časti chalanov zatiaľ používajú GBR a prírodné vedy. Pred odo
 treba rozšíriť spoločný názov a úvod a pri každej časti uviesť jej krajiny a výsledok.
 Notebook pripravuje podklady, samotnú prezentáciu nemení.
 
+## 6b. Ondřej: motivace a způsob učení
+
+Dva samostatné notebooky (**Kernel → Restart Kernel and Run All Cells**); výstupy pro prezentaci
+vzniknou v `outputs/ondrej/`. Každý běží zhruba půl minuty.
+
+| Notebook | Obsah |
+| --- | --- |
+| `04_ondrej_blok1.ipynb` | Blok 1 – explorace, kontingenční tabulka, 4ft-Miner, SD4ft-Miner, CF-Miner |
+| `05_ondrej_blok2.ipynb` | Blok 2 – rozhodovací strom, logistická regrese (váhy, BRR, 10 PV), gradient boosting + XAI |
+
+Všechny úlohy používají GBR; ověření mimo vzorek v bloku 1 běží na Austrálii (AUS).
+
 ## 7. Každodenný postup a spolupráca
 
 ### Keď projekt otvoríš nabudúce
