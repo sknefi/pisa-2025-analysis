@@ -227,6 +227,12 @@ súbory z rovnakého prevodu. Chyby nepotláčaj ani nespúšťaj iba poslednú 
   je približne **584,28 bodu**. Je to analytická hranica, nie oficiálna úroveň PISA.
 - Ukáže všetky tri skupiny AI a deväť kombinácií s časom učenia. 4ft-Miner má
   pevné prahy **Base ≥ 100 a confidence ≥ 30 %**; prázdny zoznam je platný výsledok.
+- V časti **12** doplní samostatnú úlohu **SD4ft-Miner**: porovná CZE so SVK pri
+  troch skupinách AI a deviatich kombináciách s časom. Vyžaduje **Base1 ≥ 100 a
+  Base2 ≥ 100**; confidence 30 % z úlohy 4ft sa na SD nepoužíva. Nevyžaduje minimálny
+  rozdiel confidence; samotné splnenie Base preto nie je dôkazom silného vzťahu.
+  Zobrazí celý prehľad a 1–2 príklady s dvoma štvorpoľnými tabuľkami. Na screenshot
+  slúžia výpisy v častiach 12.1 a 12.2. CF-Miner zatiaľ nie je doplnený.
 - Doplní kontrolu všetkých 10 PV s rovnakou hranicou, žiackych váh a oboch krajín.
   Rozsah medzi PV nie je interval spoľahlivosti; výsledky nepreukazujú príčinný účinok AI.
 
@@ -242,6 +248,10 @@ V `outputs/filip/` nájdeš najmä:
 | `najdene_pravidla.csv`, `vybrane_pravidla.csv` | Všetky nájdené pravidlá a príklady vybrané podľa pevných kritérií. |
 | `citlivost_10pv_suhrn.csv`, `krajiny_pv1.csv` | Kontroly citlivosti a krajín; podrobnosti sú v ďalších CSV. |
 | `vyber_a_vyradenie.csv`, `suhrn.json` | Veľkosť výberu, nastavenia, zdroj dát a verzie knižníc. |
+| `sd4ft_podklady_do_prezentacie.md`, `sd4ft_suhrn.json` | Otázka, nastavenie a skutočné výsledky SD porovnania krajín. |
+| `sd4ft_vsetky_podmienky.csv`, `sd4ft_najdene_pravidla.csv`, `sd4ft_vybrane_pravidla.csv` | Všetkých 12 podmienok, podmienky spĺňajúce Base a vybrané príklady. |
+| `sd4ft_porovnanie_krajin.png`, `sd4ft_stvorpolne_<ID>.png` | Porovnanie krajín s referenčnými podielmi a dvojice štvorpoľných tabuliek. |
+| `sd4ft_citlivost_10pv_suhrn.csv`, `sd4ft_A_AI.txt`, `sd4ft_B_AI_CAS.txt` | Kontroly PV/váh a úplné výpisy SD minerov. |
 
 Generované výstupy sú lokálne a Git ich ignoruje. Po spustení ich môžeš zdieľať
 s tímom alebo vložiť do prezentácie; spoluhráči ich vedia vytvoriť rovnakým notebookom.
