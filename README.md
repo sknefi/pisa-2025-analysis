@@ -232,7 +232,13 @@ súbory z rovnakého prevodu. Chyby nepotláčaj ani nespúšťaj iba poslednú 
   Base2 ≥ 100**; confidence 30 % z úlohy 4ft sa na SD nepoužíva. Nevyžaduje minimálny
   rozdiel confidence; samotné splnenie Base preto nie je dôkazom silného vzťahu.
   Zobrazí celý prehľad a 1–2 príklady s dvoma štvorpoľnými tabuľkami. Na screenshot
-  slúžia výpisy v častiach 12.1 a 12.2. CF-Miner zatiaľ nie je doplnený.
+  slúžia výpisy v častiach 12.1 a 12.2.
+- V časti **13** doplní **CF-Miner**: spoločné tretiny `PV1CMPS`, všetkých 12 podmienok
+  AI / AI × čas, **Base CF ≥ 200** a **S_Up ≥ 2 alebo S_Down ≥ 2**. Base CF počíta
+  všetkých žiakov skupiny, nie iba horné pásmo. Dva kroky znamenajú striktne rastúci
+  alebo klesajúci histogram troch početností. Zobrazí celý prehľad, skutočné výpisy
+  štyroch behov (13.2), detail najviac dvoch profilov (13.3) a kontroly 10 PV, váh a krajín.
+  CF používa tretiny skóre; horná štvrtina predchádzajúcich úloh zostáva samostatná.
 - Doplní kontrolu všetkých 10 PV s rovnakou hranicou, žiackych váh a oboch krajín.
   Rozsah medzi PV nie je interval spoľahlivosti; výsledky nepreukazujú príčinný účinok AI.
 
@@ -252,6 +258,10 @@ V `outputs/filip/` nájdeš najmä:
 | `sd4ft_vsetky_podmienky.csv`, `sd4ft_najdene_pravidla.csv`, `sd4ft_vybrane_pravidla.csv` | Všetkých 12 podmienok, podmienky spĺňajúce Base a vybrané príklady. |
 | `sd4ft_porovnanie_krajin.png`, `sd4ft_stvorpolne_<ID>.png` | Porovnanie krajín s referenčnými podielmi a dvojice štvorpoľných tabuliek. |
 | `sd4ft_citlivost_10pv_suhrn.csv`, `sd4ft_A_AI.txt`, `sd4ft_B_AI_CAS.txt` | Kontroly PV/váh a úplné výpisy SD minerov. |
+| `cf_podklady_do_prezentacie.md`, `cf_suhrn.json` | Otázka, nastavenie, skutočné zistenia a obmedzenia CF. |
+| `cf_hranice_pasiem.csv`, `cf_vsetky_podmienky.csv`, `cf_najdene_pravidla.csv`, `cf_vybrane_pravidla.csv` | Spoločné hranice tretín, všetkých 12 histogramov, nájdené a vybrané profily. |
+| `cf_prehled_podielov.png`, `cf_histogramy_prikladov.png` | Celý prehľad a histogramy vybraných profilov, ak existujú. |
+| `cf_citlivost_10pv_suhrn.csv`, `cf_krajiny_pv1.csv`, `cf_<beh>.txt` | Kontroly PV/krajín a úplné výpisy štyroch CF behov; ďalšie CSV obsahujú podrobnosti. |
 
 Generované výstupy sú lokálne a Git ich ignoruje. Po spustení ich môžeš zdieľať
 s tímom alebo vložiť do prezentácie; spoluhráči ich vedia vytvoriť rovnakým notebookom.
