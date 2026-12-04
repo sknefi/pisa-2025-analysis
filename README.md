@@ -286,6 +286,38 @@ vzniknou v `outputs/ondrej/`. Každý běží zhruba půl minuty.
 
 Všechny úlohy používají GBR; ověření mimo vzorek v bloku 1 běží na Austrálii (AUS).
 
+## 6c. Filip: druhý blok — lineárna regresia
+
+Otvor **[08_filip_ai_digitalne_problemy_blok2.ipynb](notebooks/08_filip_ai_digitalne_problemy_blok2.ipynb)**.
+Je samostatný: notebook 06 ostáva prvým blokom a netreba ho predtým spustiť.
+Otázka: *Ako súvisí frekvencia používania AI pri učení s digitálnym skóre po zohľadnení
+času digitálneho učenia, krajiny a socioekonomického zázemia?*
+
+1. Doplň knižnice z `requirements.txt` podľa kroku 3 (najmä scikit-learn a SciPy).
+2. Použi rovnaký plný Parquet aj JSON a projektové jadro.
+3. V notebooku 08 spusti **Kernel → Restart Kernel and Run All Cells**.
+4. Výstupy vzniknú oddelene v **`outputs/filip/blok2/`**; zdrojové dáta nemeníme.
+
+Notebook porovná regresiu iba s AI s modelom **AI + čas + krajina + ESCS** na rovnakých
+13 020 úplných prípadoch (CZE 7 223, SVK 5 797). Z pôvodného výberu prvého bloku
+ubudne 339 záznamov pre chýbajúce ESCS. Výsledok je číselné skóre CMPS.
+Použije rovnaké kategórie AI/času, jednotlivé PV a kontrolu so žiackymi váhami.
+Predikčná kontrola oddelí celé školy v každej krajine na tréning a test a porovná
+regresiu s predikciou tréningovým priemerom. Odhady opisujú súvislosti; bez
+replikačných štandardných chýb netvrdíme populačnú štatistickú významnosť.
+
+| Výstup v `outputs/filip/blok2/` | Obsah |
+| --- | --- |
+| `lr_podklady_do_prezentacie.md`, `lr_suhrn.json` | Otázka, skutočné výsledky, nastavenia, limity a použitie AI. |
+| `lr_ai_koeficienty.png`, `lr_koeficienty_10pv_suhrn.csv` | Rozdiely pred/po úprave a kontrola váh; úsečky sú rozsah PV, nie intervaly spoľahlivosti. |
+| `lr_test_metriky_10pv_suhrn.csv`, `lr_test_diagnostika.png` | Kontrola predikcie na odložených školách. |
+| `lr_rozdelenie_skol.csv`, `lr_krajiny_10pv_suhrn.csv` | Reprodukovateľné rozdelenie a kontroly krajín. |
+| `lr_analyticky_vyber.parquet` | Presní žiaci a premenné použité v úlohe, na samostatné priloženie k odovzdaniu. |
+
+Táto verzia dokončuje **úlohu 1 druhého bloku**. Naive Bayes ešte nie je implementovaný.
+Vykonaná kópia z overenia je lokálne v `outputs/filip/blok2/08_filip_ai_digitalne_problemy_blok2_vysledky.ipynb`.
+Prezentáciu notebook nemení.
+
 ## 7. Každodenný postup a spolupráca
 
 ### Keď projekt otvoríš nabudúce
