@@ -286,7 +286,7 @@ vzniknou v `outputs/ondrej/`. Každý běží zhruba půl minuty.
 
 Všechny úlohy používají GBR; ověření mimo vzorek v bloku 1 běží na Austrálii (AUS).
 
-## 6c. Filip: druhý blok — lineárna regresia
+## 6c. Filip: druhý blok — lineárna regresia a k-NN
 
 Otvor **[08_filip_ai_digitalne_problemy_blok2.ipynb](notebooks/08_filip_ai_digitalne_problemy_blok2.ipynb)**.
 Je samostatný: notebook 06 ostáva prvým blokom a netreba ho predtým spustiť.
@@ -314,7 +314,26 @@ replikačných štandardných chýb netvrdíme populačnú štatistickú význam
 | `lr_rozdelenie_skol.csv`, `lr_krajiny_10pv_suhrn.csv` | Reprodukovateľné rozdelenie a kontroly krajín. |
 | `lr_analyticky_vyber.parquet` | Presní žiaci a premenné použité v úlohe, na samostatné priloženie k odovzdaniu. |
 
-Táto verzia dokončuje **úlohu 1 druhého bloku**. Naive Bayes ešte nie je implementovaný.
+Notebook obsahuje obe Filipove úlohy: **lineárnu regresiu (1–8)** a **k-NN regresiu (9–14)**.
+Druhá otázka: *Dokáže k-NN predikovať digitálne skóre presnejšie než regresia pri rovnakých
+informáciách? Pomôže k-NN aj informácia o používaní AI?*
+
+k-NN používa plný one-hot kód AI/času/krajiny a ESCS škálovaný iba podľa tréningu.
+Počet susedov vyberie z `[5, 15, 30, 60, 120, 240]` pomocou 5-foldovej validácie po
+školách výhradne na tréningových dátach PV1. Variant bez AI ladí osobitne na rovnakých
+foldoch. Na rovnakom teste preverí 10 PV a kontrolu testovacích váh; k-NN sa trénuje
+nevážene. Každú predikciu overí priamym priemerom susedov a kontrolné vzdialenosti
+nezávislým vzorcom. Detaily dvoch žiakov vysvetlí cez úplné zoznamy susedov.
+
+| Ďalšie výstupy v `outputs/filip/blok2/` | Obsah |
+| --- | --- |
+| `blok2_podklady_do_prezentacie.md` | Spoločné podklady oboch úloh. |
+| `knn_podklady_do_prezentacie.md`, `knn_suhrn.json` | Otázka, skutočné výsledky, nastavenia a obmedzenia k-NN. |
+| `knn_volba_k_CV.csv`, `knn_validacne_foldy.csv`, `knn_volba_k.png` | Voľba k a rozdelenie validačných škôl. |
+| `knn_porovnanie_10pv_suhrn.csv`, `knn_porovnanie_modelov.png` | Porovnanie regresie, k-NN a variantu bez AI na rovnakom teste. |
+| `knn_susedia_prikladov.csv`, `knn_vybrane_priklady.csv`, `knn_priklady.png` | Konkrétne predikcie a ich vysvetlenie susedmi. |
+| `knn_test_predikcie_10pv.csv`, `knn_kontrola_vzdialenosti.csv` | Podrobné predikcie a kontroly správnosti. |
+
 Vykonaná kópia z overenia je lokálne v `outputs/filip/blok2/08_filip_ai_digitalne_problemy_blok2_vysledky.ipynb`.
 Prezentáciu notebook nemení.
 
