@@ -227,6 +227,18 @@ súbory z rovnakého prevodu. Chyby nepotláčaj ani nespúšťaj iba poslednú 
   je približne **584,28 bodu**. Je to analytická hranica, nie oficiálna úroveň PISA.
 - Ukáže všetky tri skupiny AI a deväť kombinácií s časom učenia. 4ft-Miner má
   pevné prahy **Base ≥ 100 a confidence ≥ 30 %**; prázdny zoznam je platný výsledok.
+- V časti **12** doplní samostatnú úlohu **SD4ft-Miner**: porovná CZE so SVK pri
+  troch skupinách AI a deviatich kombináciách s časom. Vyžaduje **Base1 ≥ 100 a
+  Base2 ≥ 100**; confidence 30 % z úlohy 4ft sa na SD nepoužíva. Nevyžaduje minimálny
+  rozdiel confidence; samotné splnenie Base preto nie je dôkazom silného vzťahu.
+  Zobrazí celý prehľad a 1–2 príklady s dvoma štvorpoľnými tabuľkami. Na screenshot
+  slúžia výpisy v častiach 12.1 a 12.2.
+- V časti **13** doplní **CF-Miner**: spoločné tretiny `PV1CMPS`, všetkých 12 podmienok
+  AI / AI × čas, **Base CF ≥ 200** a **S_Up ≥ 2 alebo S_Down ≥ 2**. Base CF počíta
+  všetkých žiakov skupiny, nie iba horné pásmo. Dva kroky znamenajú striktne rastúci
+  alebo klesajúci histogram troch početností. Zobrazí celý prehľad, skutočné výpisy
+  štyroch behov (13.2), detail najviac dvoch profilov (13.3) a kontroly 10 PV, váh a krajín.
+  CF používa tretiny skóre; horná štvrtina predchádzajúcich úloh zostáva samostatná.
 - Doplní kontrolu všetkých 10 PV s rovnakou hranicou, žiackych váh a oboch krajín.
   Rozsah medzi PV nie je interval spoľahlivosti; výsledky nepreukazujú príčinný účinok AI.
 
@@ -242,6 +254,14 @@ V `outputs/filip/` nájdeš najmä:
 | `najdene_pravidla.csv`, `vybrane_pravidla.csv` | Všetky nájdené pravidlá a príklady vybrané podľa pevných kritérií. |
 | `citlivost_10pv_suhrn.csv`, `krajiny_pv1.csv` | Kontroly citlivosti a krajín; podrobnosti sú v ďalších CSV. |
 | `vyber_a_vyradenie.csv`, `suhrn.json` | Veľkosť výberu, nastavenia, zdroj dát a verzie knižníc. |
+| `sd4ft_podklady_do_prezentacie.md`, `sd4ft_suhrn.json` | Otázka, nastavenie a skutočné výsledky SD porovnania krajín. |
+| `sd4ft_vsetky_podmienky.csv`, `sd4ft_najdene_pravidla.csv`, `sd4ft_vybrane_pravidla.csv` | Všetkých 12 podmienok, podmienky spĺňajúce Base a vybrané príklady. |
+| `sd4ft_porovnanie_krajin.png`, `sd4ft_stvorpolne_<ID>.png` | Porovnanie krajín s referenčnými podielmi a dvojice štvorpoľných tabuliek. |
+| `sd4ft_citlivost_10pv_suhrn.csv`, `sd4ft_A_AI.txt`, `sd4ft_B_AI_CAS.txt` | Kontroly PV/váh a úplné výpisy SD minerov. |
+| `cf_podklady_do_prezentacie.md`, `cf_suhrn.json` | Otázka, nastavenie, skutočné zistenia a obmedzenia CF. |
+| `cf_hranice_pasiem.csv`, `cf_vsetky_podmienky.csv`, `cf_najdene_pravidla.csv`, `cf_vybrane_pravidla.csv` | Spoločné hranice tretín, všetkých 12 histogramov, nájdené a vybrané profily. |
+| `cf_prehled_podielov.png`, `cf_histogramy_prikladov.png` | Celý prehľad a histogramy vybraných profilov, ak existujú. |
+| `cf_citlivost_10pv_suhrn.csv`, `cf_krajiny_pv1.csv`, `cf_<beh>.txt` | Kontroly PV/krajín a úplné výpisy štyroch CF behov; ďalšie CSV obsahujú podrobnosti. |
 
 Generované výstupy sú lokálne a Git ich ignoruje. Po spustení ich môžeš zdieľať
 s tímom alebo vložiť do prezentácie; spoluhráči ich vedia vytvoriť rovnakým notebookom.
@@ -265,6 +285,57 @@ vzniknou v `outputs/ondrej/`. Každý běží zhruba půl minuty.
 | `05_ondrej_blok2.ipynb` | Blok 2 – rozhodovací strom, logistická regrese (váhy, BRR, 10 PV), gradient boosting + XAI |
 
 Všechny úlohy používají GBR; ověření mimo vzorek v bloku 1 běží na Austrálii (AUS).
+
+## 6c. Filip: druhý blok — lineárna regresia a k-NN
+
+Otvor **[08_filip_ai_digitalne_problemy_blok2.ipynb](notebooks/08_filip_ai_digitalne_problemy_blok2.ipynb)**.
+Je samostatný: notebook 06 ostáva prvým blokom a netreba ho predtým spustiť.
+Otázka: *Ako súvisí frekvencia používania AI pri učení s digitálnym skóre po zohľadnení
+času digitálneho učenia, krajiny a socioekonomického zázemia?*
+
+1. Doplň knižnice z `requirements.txt` podľa kroku 3 (najmä scikit-learn a SciPy).
+2. Použi rovnaký plný Parquet aj JSON a projektové jadro.
+3. V notebooku 08 spusti **Kernel → Restart Kernel and Run All Cells**.
+4. Výstupy vzniknú oddelene v **`outputs/filip/blok2/`**; zdrojové dáta nemeníme.
+
+Notebook porovná regresiu iba s AI s modelom **AI + čas + krajina + ESCS** na rovnakých
+13 020 úplných prípadoch (CZE 7 223, SVK 5 797). Z pôvodného výberu prvého bloku
+ubudne 339 záznamov pre chýbajúce ESCS. Výsledok je číselné skóre CMPS.
+Použije rovnaké kategórie AI/času, jednotlivé PV a kontrolu so žiackymi váhami.
+Predikčná kontrola oddelí celé školy v každej krajine na tréning a test a porovná
+regresiu s predikciou tréningovým priemerom. Odhady opisujú súvislosti; bez
+replikačných štandardných chýb netvrdíme populačnú štatistickú významnosť.
+
+| Výstup v `outputs/filip/blok2/` | Obsah |
+| --- | --- |
+| `lr_podklady_do_prezentacie.md`, `lr_suhrn.json` | Otázka, skutočné výsledky, nastavenia, limity a použitie AI. |
+| `lr_ai_koeficienty.png`, `lr_koeficienty_10pv_suhrn.csv` | Rozdiely pred/po úprave a kontrola váh; úsečky sú rozsah PV, nie intervaly spoľahlivosti. |
+| `lr_test_metriky_10pv_suhrn.csv`, `lr_test_diagnostika.png` | Kontrola predikcie na odložených školách. |
+| `lr_rozdelenie_skol.csv`, `lr_krajiny_10pv_suhrn.csv` | Reprodukovateľné rozdelenie a kontroly krajín. |
+| `lr_analyticky_vyber.parquet` | Presní žiaci a premenné použité v úlohe, na samostatné priloženie k odovzdaniu. |
+
+Notebook obsahuje obe Filipove úlohy: **lineárnu regresiu (1–8)** a **k-NN regresiu (9–14)**.
+Druhá otázka: *Dokáže k-NN predikovať digitálne skóre presnejšie než regresia pri rovnakých
+informáciách? Pomôže k-NN aj informácia o používaní AI?*
+
+k-NN používa plný one-hot kód AI/času/krajiny a ESCS škálovaný iba podľa tréningu.
+Počet susedov vyberie z `[5, 15, 30, 60, 120, 240]` pomocou 5-foldovej validácie po
+školách výhradne na tréningových dátach PV1. Variant bez AI ladí osobitne na rovnakých
+foldoch. Na rovnakom teste preverí 10 PV a kontrolu testovacích váh; k-NN sa trénuje
+nevážene. Každú predikciu overí priamym priemerom susedov a kontrolné vzdialenosti
+nezávislým vzorcom. Detaily dvoch žiakov vysvetlí cez úplné zoznamy susedov.
+
+| Ďalšie výstupy v `outputs/filip/blok2/` | Obsah |
+| --- | --- |
+| `blok2_podklady_do_prezentacie.md` | Spoločné podklady oboch úloh. |
+| `knn_podklady_do_prezentacie.md`, `knn_suhrn.json` | Otázka, skutočné výsledky, nastavenia a obmedzenia k-NN. |
+| `knn_volba_k_CV.csv`, `knn_validacne_foldy.csv`, `knn_volba_k.png` | Voľba k a rozdelenie validačných škôl. |
+| `knn_porovnanie_10pv_suhrn.csv`, `knn_porovnanie_modelov.png` | Porovnanie regresie, k-NN a variantu bez AI na rovnakom teste. |
+| `knn_susedia_prikladov.csv`, `knn_vybrane_priklady.csv`, `knn_priklady.png` | Konkrétne predikcie a ich vysvetlenie susedmi. |
+| `knn_test_predikcie_10pv.csv`, `knn_kontrola_vzdialenosti.csv` | Podrobné predikcie a kontroly správnosti. |
+
+Vykonaná kópia z overenia je lokálne v `outputs/filip/blok2/08_filip_ai_digitalne_problemy_blok2_vysledky.ipynb`.
+Prezentáciu notebook nemení.
 
 ## 7. Každodenný postup a spolupráca
 
